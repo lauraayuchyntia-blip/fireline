@@ -20,13 +20,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Setup Android SDK and NDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platforms;android-34
-            build-tools;34.0.0
-            ndk;26.1.10909125
+      - name: Install SDK and NDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ ! -f "$SDKMANAGER" ] && SDKMANAGER="$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -n 1)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125"
 
       - name: Fetch SDL2, SDL2_image, SDL2_ttf
         run: |
